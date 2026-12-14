@@ -46,7 +46,7 @@ export function KcAccountUiLoader(props) {
 }
 let previousRunParamsFingerprint = undefined;
 function init(params) {
-    var _a, _b, _c, _d;
+    var _a, _b, _c, _d, _e;
     exit_condition: {
         const paramsFingerprint = JSON.stringify(params);
         if (previousRunParamsFingerprint === undefined) {
@@ -107,12 +107,13 @@ function init(params) {
         logo: "",
         logoUrl: referrerUrl === undefined ? "/" : referrerUrl.replace("_hash_", "#"),
         scope: (_a = kcContext.scope) !== null && _a !== void 0 ? _a : "",
+        darkMode: (_b = kcContext.darkMode) !== null && _b !== void 0 ? _b : true,
         baseUrl: `${kcContext.baseUrl.scheme}:${kcContext.baseUrl.rawSchemeSpecificPart}`,
         locale: kcContext.locale,
-        referrerName: (_b = valueOrSessionStoragePersistedValue({
+        referrerName: (_c = valueOrSessionStoragePersistedValue({
             key: "referrerName",
             value: kcContext.referrerName
-        })) !== null && _b !== void 0 ? _b : "",
+        })) !== null && _c !== void 0 ? _c : "",
         referrerUrl: referrerUrl !== null && referrerUrl !== void 0 ? referrerUrl : "",
         features: {
             isRegistrationEmailAsUsername: kcContext.realm.registrationEmailAsUsername,
@@ -123,10 +124,10 @@ function init(params) {
             deleteAccountAllowed: kcContext.deleteAccountAllowed,
             updateEmailFeatureEnabled: kcContext.updateEmailFeatureEnabled,
             updateEmailActionEnabled: kcContext.updateEmailActionEnabled,
-            isViewApplicationsEnabled: (_c = kcContext.isViewApplicationsEnabled) !== null && _c !== void 0 ? _c : false,
+            isViewApplicationsEnabled: (_d = kcContext.isViewApplicationsEnabled) !== null && _d !== void 0 ? _d : false,
             isViewGroupsEnabled: "isViewGroupsEnabled" in kcContext ? kcContext.isViewGroupsEnabled : false,
             isOid4VciEnabled: getIsKeycloak25AndUp(kcContext) ? kcContext.isOid4VciEnabled : false,
-            isViewOrganizationsEnabled: (_d = kcContext.isViewOrganizationsEnabled) !== null && _d !== void 0 ? _d : false
+            isViewOrganizationsEnabled: (_e = kcContext.isViewOrganizationsEnabled) !== null && _e !== void 0 ? _e : false
         }
     };
     assert();

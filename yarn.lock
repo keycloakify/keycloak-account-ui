@@ -167,12 +167,12 @@
   dependencies:
     minipass "^7.0.4"
 
-"@keycloak/keycloak-account-ui@26.7.0":
-  version "26.7.0"
-  resolved "https://registry.yarnpkg.com/@keycloak/keycloak-account-ui/-/keycloak-account-ui-26.7.0.tgz#b6721d8c6d114f1f4c192da1ac11082f8f51ca73"
-  integrity sha512-rzljc5H+XcQMpDcYAFvzjhUVu/b0qQ3Mvj8Ce1BrOQGdKy4DDwOpV68tzrmeMQKKUzWo9kNfssp00mhZqVeYQg==
+"@keycloak/keycloak-account-ui@26.8.2":
+  version "26.8.2"
+  resolved "https://registry.yarnpkg.com/@keycloak/keycloak-account-ui/-/keycloak-account-ui-26.8.2.tgz#5376dc0cd25cfd51644e00150590169de9af5b81"
+  integrity sha512-EDswGYQFBbd4zRCQutMhUhHhhFXbwMFoNdvDKO15NlrQPC8fmBGOwDLwAahDo7QjxgXb6XByTtzz2sLhjeByXw==
   dependencies:
-    "@keycloak/keycloak-ui-shared" "26.7.0"
+    "@keycloak/keycloak-ui-shared" "26.8.2"
     "@patternfly/patternfly" "^5.4.2"
     "@patternfly/react-core" "^5.4.14"
     "@patternfly/react-icons" "^5.4.2"
@@ -185,12 +185,12 @@
     react-dom "^18.3.1"
     react-hook-form "^7.70.0"
     react-i18next "^16.5.1"
-    react-router-dom "^6.30.4"
+    react-router-dom "^7.18.2"
 
-"@keycloak/keycloak-admin-client@26.7.0":
-  version "26.7.0"
-  resolved "https://registry.yarnpkg.com/@keycloak/keycloak-admin-client/-/keycloak-admin-client-26.7.0.tgz#4d94fe87594926d84f2e02184abc87dd46757e60"
-  integrity sha512-QEsX19sFCvknBzV2zelEkZ7waglCqzayY1zDtoRQinHuUiAe2f7q+xXT6R8XNukn+rShB41TOlG4QR2Bt6hxhw==
+"@keycloak/keycloak-admin-client@26.8.2":
+  version "26.8.2"
+  resolved "https://registry.yarnpkg.com/@keycloak/keycloak-admin-client/-/keycloak-admin-client-26.8.2.tgz#088e95d06382fd214467edaf34987372b9c5cf6d"
+  integrity sha512-+DCQwK0u4owm3aKg5tSVJPrw96lIJFT+EJ613FKu6g0KldkrCF2eCL3x4jpmcxe/+lbyitzUGxXkQO9YZ9vQSQ==
   dependencies:
     "@microsoft/kiota-abstractions" "1.0.0-preview.103"
     "@microsoft/kiota-http-fetchlibrary" "1.0.0-preview.103"
@@ -201,12 +201,12 @@
     camelize-ts "^3.0.0"
     url-template "^3.1.1"
 
-"@keycloak/keycloak-ui-shared@26.7.0":
-  version "26.7.0"
-  resolved "https://registry.yarnpkg.com/@keycloak/keycloak-ui-shared/-/keycloak-ui-shared-26.7.0.tgz#e79f9763ee9a4462842be1e21d1ec37e46240413"
-  integrity sha512-EA3CDka3F378WT91p/NnXMf7ds0r7qRvNFF00BpWf+URRqJnIKxM4LJ+a1COD/VEWOR4VtLEyNCeiK+6W0+8yg==
+"@keycloak/keycloak-ui-shared@26.8.2":
+  version "26.8.2"
+  resolved "https://registry.yarnpkg.com/@keycloak/keycloak-ui-shared/-/keycloak-ui-shared-26.8.2.tgz#514212aadfd46492006988986dca52f1090218ec"
+  integrity sha512-RmU7km2CP7xAi1ESmgmZGKYIVGY9PwHv5d3DpgUNxMUggwvdJ1TB0nLP71CCUUGNzAOcPyJJGNVXn3rE8Gs3lw==
   dependencies:
-    "@keycloak/keycloak-admin-client" "26.7.0"
+    "@keycloak/keycloak-admin-client" "26.8.2"
     "@patternfly/react-core" "^5.4.14"
     "@patternfly/react-icons" "^5.4.2"
     "@patternfly/react-styles" "^5.4.1"
@@ -341,11 +341,6 @@
   version "0.11.0"
   resolved "https://registry.yarnpkg.com/@pkgjs/parseargs/-/parseargs-0.11.0.tgz#a77ea742fab25775145434eb1d2328cf5013ac33"
   integrity sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==
-
-"@remix-run/router@1.23.3":
-  version "1.23.3"
-  resolved "https://registry.yarnpkg.com/@remix-run/router/-/router-1.23.3.tgz#957c098d4393d301a8aa7dccf3ef28ea5430e36a"
-  integrity sha512-4An71tdz9X8+3sI4Qqqd2LWd9vS39J7sqd9EU4Scw7TJE/qB10Flv/UuqbPVgfQV9XoK8Np6jNquZitnZq5i+Q==
 
 "@std-uritemplate/std-uritemplate@^2.0.0":
   version "2.0.8"
@@ -603,6 +598,11 @@ compare-versions@^3.6.0:
   version "3.6.0"
   resolved "https://registry.yarnpkg.com/compare-versions/-/compare-versions-3.6.0.tgz#1a5689913685e5a87637b8d3ffca75514ec41d62"
   integrity sha512-W6Af2Iw1z4CB7q4uU4hv646dW9GQuBM+YpC0UvUCWSD8w90SJjp+ujJuXaEMtAXBtSqGfMPuFOVn4/+FlaqfBA==
+
+cookie@^1.0.1:
+  version "1.1.1"
+  resolved "https://registry.yarnpkg.com/cookie/-/cookie-1.1.1.tgz#3bb9bdfc82369db9c2f69c93c9c3ceb310c88b3c"
+  integrity sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==
 
 cosmiconfig@^7.0.0, cosmiconfig@^7.0.1:
   version "7.1.0"
@@ -1422,20 +1422,20 @@ react-is@^16.13.1:
   resolved "https://registry.yarnpkg.com/react-is/-/react-is-16.13.1.tgz#789729a4dc36de2999dc156dd6c1d9c18cea56a4"
   integrity sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==
 
-react-router-dom@^6.30.4:
-  version "6.30.4"
-  resolved "https://registry.yarnpkg.com/react-router-dom/-/react-router-dom-6.30.4.tgz#f7167bf3da6c7d9132130ea985dd06def25e84d5"
-  integrity sha512-q4HvNl+mmDdkS0g+MqiBZNteQJCuimWoOyHMy4T/RQLAn9Z29+E91QXRaxOujeMl2HTzRSS0KFPd7lxX3PjV0Q==
+react-router-dom@^7.18.2:
+  version "7.18.7"
+  resolved "https://registry.yarnpkg.com/react-router-dom/-/react-router-dom-7.18.7.tgz#d3b95d5387b0563c8f602c5b63f2c0366b58fdfc"
+  integrity sha512-EBWBKV1TjvScebAIvidowN0Bfh9Bg7p54IDBRVJkFXz0wBKTBblDNLxUvCewx/GdzTiC7VWV/MOjWqsLWEMygA==
   dependencies:
-    "@remix-run/router" "1.23.3"
-    react-router "6.30.4"
+    react-router "7.18.7"
 
-react-router@6.30.4:
-  version "6.30.4"
-  resolved "https://registry.yarnpkg.com/react-router/-/react-router-6.30.4.tgz#638f35176527bd243d96d81d35d33b757bad46c2"
-  integrity sha512-SVUsDe+DybHM/WmYKIVYhZh1o5Dcuf16yM6WjG02Q9XVFMZIJyHYhwrr6bFBXZkVP6z69kNkMyBCujt8FaFLJA==
+react-router@7.18.7:
+  version "7.18.7"
+  resolved "https://registry.yarnpkg.com/react-router/-/react-router-7.18.7.tgz#cd05e26d2e1797057c79108a55dff1b4edcc81cb"
+  integrity sha512-nXl672FFobymVY/Ywbo0DnlXV/+VXOB5pOslCeuVqoegwwL7sau2yASdyGoWHvPRxAoqUBrAiFZRdli4nT7Wow==
   dependencies:
-    "@remix-run/router" "1.23.3"
+    cookie "^1.0.1"
+    set-cookie-parser "^2.6.0"
 
 react@^18.3.1:
   version "18.3.1"
@@ -1524,6 +1524,11 @@ semver@^7.3.5:
   version "7.6.3"
   resolved "https://registry.yarnpkg.com/semver/-/semver-7.6.3.tgz#980f7b5550bc175fb4dc09403085627f9eb33143"
   integrity sha512-oVekP1cKtI+CTDvHWYFUcMtsK/00wmAEfyqKfNdARm8u1wNVhSgaX7A8d4UuIlUI5e84iEwOhs7ZPYRmzU9U6A==
+
+set-cookie-parser@^2.6.0:
+  version "2.7.3"
+  resolved "https://registry.yarnpkg.com/set-cookie-parser/-/set-cookie-parser-2.7.3.tgz#ded8e573414ceb6f5752f610dc9751f4eda0295d"
+  integrity sha512-irZHtTqurLna57KQG/s+fzOwv/J6XSH4cs8M/vsrY3uCaQ3S6+QJguAH0WdN47SXlk82voMZ4naWMQf8fdEoIg==
 
 shebang-command@^2.0.0:
   version "2.0.0"
