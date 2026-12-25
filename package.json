@@ -1,6 +1,6 @@
 {
     "name": "@keycloakify/keycloak-account-ui",
-    "version": "260700.0.4",
+    "version": "260804.0.0",
     "description": "Repackaged Keycloak Account UI",
     "repository": {
         "type": "git",
@@ -46,10 +46,10 @@
         "evt": "^2.5.8",
         "react": "^18.3.1",
         "@types/react": "^18.3.12",
-        "@keycloak/keycloak-account-ui": "26.7.0",
+        "@keycloak/keycloak-account-ui": "26.8.4",
         "i18next": "^23.15.1",
         "react-i18next": "^15.4.1",
-        "oidc-spa": "~10.2.17"
+        "oidc-spa": "11.0.0-rc.26"
     },
     "dependencies": {
         "tsafe": "^1.8.5"

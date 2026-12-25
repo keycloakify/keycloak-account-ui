@@ -1,13 +1,8 @@
 import { jsx as _jsx } from "react/jsx-runtime";
 /* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/no-namespace */
 import { Suspense, useMemo } from "react";
 import { assert, is } from "tsafe/assert";
-import { getI18n } from "react-i18next";
 assert;
-function getIsKeycloak25AndUp(kcContext) {
-    return "serverBaseUrl" in kcContext;
-}
 let kcContext_global = undefined;
 export function createGetKcContext() {
     function getKcContext() {
@@ -46,7 +41,7 @@ export function KcAccountUiLoader(props) {
 }
 let previousRunParamsFingerprint = undefined;
 function init(params) {
-    var _a, _b, _c, _d;
+    var _a, _b, _c;
     exit_condition: {
         const paramsFingerprint = JSON.stringify(params);
         if (previousRunParamsFingerprint === undefined) {
@@ -62,50 +57,22 @@ function init(params) {
     const { kcContext } = params;
     kcContext_global = kcContext;
     //logValidationResult(kcContext);
-    const resourceUrl = kcContext.resourceUrl;
-    const serverBaseUrl = (() => {
-        if ("serverBaseUrl" in kcContext) {
-            return kcContext.serverBaseUrl;
-        }
-        const { authUrl } = kcContext;
-        if (typeof authUrl === "string") {
-            return authUrl;
-        }
-        return `${authUrl.scheme}:${authUrl.rawSchemeSpecificPart.replace(/\$/, "")}`;
-    })();
-    const authUrl = (() => {
-        const { authUrl } = kcContext;
-        if (typeof authUrl === "string") {
-            return authUrl;
-        }
-        return `${authUrl.scheme}:${authUrl.rawSchemeSpecificPart}`;
-    })();
-    const clientId = (() => {
-        if ("clientId" in kcContext) {
-            return kcContext.clientId;
-        }
-        return "account-console";
-    })();
-    const authServerUrl = (() => {
-        if ("authServerUrl" in kcContext) {
-            return kcContext.authServerUrl;
-        }
-        return authUrl;
-    })();
     const referrerUrl = readQueryParamOrRestoreFromSessionStorage({
         name: "referrer_uri"
     });
     // NOTE: Only to remove from the URL.
     readQueryParamOrRestoreFromSessionStorage({ name: "referrer" });
+    const isKeycloak26_7OrNewer = kcContext.isViewApplicationsEnabled !== undefined;
     const environment = {
-        serverBaseUrl,
-        authUrl,
-        authServerUrl,
+        serverBaseUrl: kcContext.serverBaseUrl,
+        authUrl: kcContext.authUrl,
+        authServerUrl: kcContext.authServerUrl,
         realm: kcContext.realm.name,
-        clientId,
-        resourceUrl,
+        clientId: kcContext.clientId,
+        resourceUrl: kcContext.resourceUrl,
         logo: "",
         logoUrl: referrerUrl === undefined ? "/" : referrerUrl.replace("_hash_", "#"),
+        darkMode: kcContext.darkMode,
         scope: (_a = kcContext.scope) !== null && _a !== void 0 ? _a : "",
         baseUrl: `${kcContext.baseUrl.scheme}:${kcContext.baseUrl.rawSchemeSpecificPart}`,
         locale: kcContext.locale,
@@ -118,15 +85,17 @@ function init(params) {
             isRegistrationEmailAsUsername: kcContext.realm.registrationEmailAsUsername,
             isEditUserNameAllowed: kcContext.realm.editUsernameAllowed,
             isInternationalizationEnabled: kcContext.realm.isInternationalizationEnabled,
-            isLinkedAccountsEnabled: kcContext.realm.identityFederationEnabled,
+            isLinkedAccountsEnabled: kcContext.isLinkedAccountsEnabled,
             isMyResourcesEnabled: kcContext.realm.userManagedAccessAllowed && kcContext.isAuthorizationEnabled,
             deleteAccountAllowed: kcContext.deleteAccountAllowed,
             updateEmailFeatureEnabled: kcContext.updateEmailFeatureEnabled,
             updateEmailActionEnabled: kcContext.updateEmailActionEnabled,
-            isViewApplicationsEnabled: (_c = kcContext.isViewApplicationsEnabled) !== null && _c !== void 0 ? _c : false,
-            isViewGroupsEnabled: "isViewGroupsEnabled" in kcContext ? kcContext.isViewGroupsEnabled : false,
-            isOid4VciEnabled: getIsKeycloak25AndUp(kcContext) ? kcContext.isOid4VciEnabled : false,
-            isViewOrganizationsEnabled: (_d = kcContext.isViewOrganizationsEnabled) !== null && _d !== void 0 ? _d : false
+            // NOTE: Before Keycloak 26.7 the page was always displayed.
+            isViewApplicationsEnabled: (_c = kcContext.isViewApplicationsEnabled) !== null && _c !== void 0 ? _c : true,
+            isViewGroupsEnabled: kcContext.isViewGroupsEnabled,
+            // NOTE: The endpoints that the page uses were introduced in Keycloak 26.7.
+            isOid4VciEnabled: isKeycloak26_7OrNewer && kcContext.isOid4VciEnabled,
+            isViewOrganizationsEnabled: kcContext.isViewOrganizationsEnabled
         }
     };
     assert();
@@ -153,141 +122,6 @@ function init(params) {
         script.type = "application/json";
         script.textContent = JSON.stringify(environment, null, 1);
         document.body.appendChild(script);
-    }
-    {
-        const realFetch = window.fetch;
-        const buildJsonResponse = (json) => {
-            const response = {
-                headers: new Headers({ "Content-Type": "application/json" }),
-                ok: true,
-                json: () => Promise.resolve(json),
-                text: () => Promise.resolve(JSON.stringify(json)),
-                status: 200
-            };
-            /*
-            return new Proxy(response, {
-              get(target, prop, receiver) {
-                console.log(`GET ${String(prop)}`);
-                return Reflect.get(target, prop, receiver);
-              },
-            });
-            */
-            return response;
-        };
-        let isLanguageChangeEventListened = false;
-        let wasLocaleAttributeManuallyAdded = false;
-        window.fetch = async function fetch(...args) {
-            var _a, _b, _c, _d, _e, _f, _g;
-            var _h;
-            const [url, fetchOptions] = args;
-            polyfill_i18n_api: {
-                if (getIsKeycloak25AndUp(kcContext)) {
-                    break polyfill_i18n_api;
-                }
-                //assert(is<KcContextLike.Keycloak20To24>(kcContext));
-                const langs = kcContext.supportedLocales === undefined
-                    ? ["en"]
-                    : Object.keys(kcContext.supportedLocales);
-                if (`${url}`.endsWith("/supportedLocales")) {
-                    return buildJsonResponse(langs);
-                }
-                for (const lang of langs) {
-                    if (!`${url}`.endsWith(`/${lang}`)) {
-                        continue;
-                    }
-                    const data = Object.entries(JSON.parse(kcContext.msgJSON)).map(([key, value]) => {
-                        try {
-                            value = decodeURIComponent(escape(value));
-                        }
-                        catch (_a) {
-                            // ignore
-                        }
-                        return { key, value };
-                    });
-                    track_language_change: {
-                        if (isLanguageChangeEventListened) {
-                            break track_language_change;
-                        }
-                        isLanguageChangeEventListened = true;
-                        getI18n().on("languageChanged", lang => {
-                            if (lang !== kcContext.locale) {
-                                window.location.reload();
-                            }
-                        });
-                    }
-                    return buildJsonResponse(data);
-                }
-                const urlObj = new URL((() => {
-                    const urlStr = `${url}`;
-                    return urlStr.startsWith("/") ? `${window.location.origin}${urlStr}` : urlStr;
-                })());
-                add_locale_attribute: {
-                    if (!environment.features.isInternationalizationEnabled) {
-                        break add_locale_attribute;
-                    }
-                    if (((_b = (_a = fetchOptions === null || fetchOptions === void 0 ? void 0 : fetchOptions.method) === null || _a === void 0 ? void 0 : _a.toLocaleLowerCase()) !== null && _b !== void 0 ? _b : "get") !== "get") {
-                        break add_locale_attribute;
-                    }
-                    if (!urlObj.pathname.replace(/\/$/, "").endsWith("/account")) {
-                        break add_locale_attribute;
-                    }
-                    if (urlObj.searchParams.get("userProfileMetadata") !== "true") {
-                        break add_locale_attribute;
-                    }
-                    const response = await realFetch(...args);
-                    if (!response.ok) {
-                        return response;
-                    }
-                    const data = await response.json();
-                    (_c = data.attributes) !== null && _c !== void 0 ? _c : (data.attributes = {});
-                    data.attributes.locale = [kcContext.locale];
-                    (_d = data.userProfileMetadata) !== null && _d !== void 0 ? _d : (data.userProfileMetadata = {});
-                    (_e = (_h = data.userProfileMetadata).attributes) !== null && _e !== void 0 ? _e : (_h.attributes = []);
-                    if (!data.userProfileMetadata.attributes.find((attribute) => attribute.name === "locale")) {
-                        wasLocaleAttributeManuallyAdded = true;
-                        data.userProfileMetadata.attributes.unshift({
-                            name: "locale",
-                            displayName: "locale",
-                            required: false,
-                            readOnly: false,
-                            validators: {},
-                            multivalued: false
-                        });
-                    }
-                    return buildJsonResponse(data);
-                }
-                remove_locale_attribute_from_req: {
-                    if (!wasLocaleAttributeManuallyAdded) {
-                        break remove_locale_attribute_from_req;
-                    }
-                    if (((_g = (_f = fetchOptions === null || fetchOptions === void 0 ? void 0 : fetchOptions.method) === null || _f === void 0 ? void 0 : _f.toLocaleLowerCase()) !== null && _g !== void 0 ? _g : "get") !== "post") {
-                        break remove_locale_attribute_from_req;
-                    }
-                    if (!urlObj.pathname.replace(/\/$/, "").endsWith("/account")) {
-                        break remove_locale_attribute_from_req;
-                    }
-                    if ((fetchOptions === null || fetchOptions === void 0 ? void 0 : fetchOptions.body) === undefined) {
-                        break remove_locale_attribute_from_req;
-                    }
-                    let reqPayload;
-                    try {
-                        reqPayload = JSON.parse(fetchOptions.body);
-                    }
-                    catch (_j) {
-                        break remove_locale_attribute_from_req;
-                    }
-                    if (reqPayload.userProfileMetadata === undefined) {
-                        break remove_locale_attribute_from_req;
-                    }
-                    reqPayload.userProfileMetadata.attributes =
-                        reqPayload.userProfileMetadata.attributes.filter((attr) => attr.name !== "locale");
-                    fetchOptions.body = JSON.stringify(reqPayload);
-                    args[1] = fetchOptions;
-                    return realFetch(...args);
-                }
-            }
-            return realFetch(...args);
-        };
     }
 }
 function readQueryParamOrRestoreFromSessionStorage(params) {
